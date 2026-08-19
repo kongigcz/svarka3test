@@ -659,22 +659,43 @@ p {
 }
 
 .pulse {
+  /* Цвет задаётся одной переменной — её же берёт и расходящийся круг,
+     поэтому для нового состояния достаточно поменять --pulse-rgb */
+  --pulse-rgb: 255, 122, 42;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--arc-hot);
-  box-shadow: 0 0 0 0 rgba(255, 122, 42, 0.7);
+  background: rgb(var(--pulse-rgb));
+  box-shadow: 0 0 0 0 rgba(var(--pulse-rgb), 0.7);
   animation: pulse 2.4s infinite;
   flex-shrink: 0;
+  transition: background 0.4s var(--ease);
 }
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 9px rgba(255, 122, 42, 0);
+    box-shadow: 0 0 0 9px rgba(var(--pulse-rgb), 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 122, 42, 0);
+    box-shadow: 0 0 0 0 rgba(var(--pulse-rgb), 0);
   }
+}
+
+/* Состояния завода: время московское, считает assets/js/status.js */
+
+.hero__badge.is-open .pulse {
+  --pulse-rgb: 46, 204, 113;
+}
+
+.hero__badge.is-lunch .pulse {
+  --pulse-rgb: 255, 138, 61;
+}
+
+.hero__badge.is-closed .pulse {
+  --pulse-rgb: 235, 87, 87;
+  /* закрыто — точка спокойная, без пульсации */
+  animation: none;
+  box-shadow: none;
 }
 
 .hero h1 {
